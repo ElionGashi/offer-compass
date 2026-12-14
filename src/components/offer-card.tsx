@@ -107,9 +107,9 @@ export function OfferCard({ offer, index, metrics, canRemove, onChange, onRemove
           </div>
         )}
 
-        <div className="grid grid-cols-2 gap-3 [&>*]:min-w-0">
+        <div className="grid grid-cols-2 items-end gap-3 [&>*]:min-w-0">
           <NumberField
-            label="Bonus / year (gross)"
+            label="Yearly bonus, gross"
             value={offer.annualBonus}
             onChange={(annualBonus) => onChange({ annualBonus })}
             min={0}

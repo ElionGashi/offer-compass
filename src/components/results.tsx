@@ -151,7 +151,11 @@ function BreakdownTable({
         Side by side
       </h2>
       <div className="overflow-x-auto px-2 pb-2 sm:px-3">
-        <table className="mt-3 w-full min-w-[32rem] text-sm tabular-nums">
+        {/* Scrolls sideways only when the offers genuinely don't fit. */}
+        <table
+          className="mt-3 w-full text-sm tabular-nums"
+          style={{ minWidth: `${9 + offers.length * 6}rem` }}
+        >
           <thead>
             <tr className="text-left text-xs text-muted">
               <th scope="col" className="px-3 py-2 font-medium">

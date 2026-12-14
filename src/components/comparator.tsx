@@ -21,6 +21,15 @@ type Props = {
   shared?: { slug: string; savedOn: string };
 };
 
+// On wide screens, fit the offers plus the "add" card in one row.
+// Literal class names so Tailwind can see them.
+const XL_COLUMNS: Record<number, string> = {
+  1: "xl:grid-cols-2",
+  2: "xl:grid-cols-3",
+  3: "xl:grid-cols-4",
+  4: "xl:grid-cols-4",
+};
+
 type SaveState =
   | { status: "idle" }
   | { status: "saved"; slug: string }
@@ -122,7 +131,7 @@ export function Comparator({ initial, shared }: Props) {
 
       <SaveStatus state={save} />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className={`grid grid-cols-1 gap-4 md:grid-cols-2 ${XL_COLUMNS[comparison.offers.length]}`}>
         {comparison.offers.map((offer, i) => (
           <OfferCard
             key={offer.id}
@@ -134,6 +143,17 @@ export function Comparator({ initial, shared }: Props) {
             onRemove={() => removeOffer(offer.id)}
           />
         ))}
+        {comparison.offers.length < MAX_OFFERS && (
+          <button
+            type="button"
+            onClick={addOffer}
+            className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line text-sm font-medium text-muted transition hover:border-accent hover:text-accent"
+          >
+            <span className="text-2xl leading-none" aria-hidden="true">+</span>
+            Add another offer
+            <span className="text-xs font-normal">up to {MAX_OFFERS}</span>
+          </button>
+        )}
       </div>
 
       <Results offers={comparison.offers} result={result} />
